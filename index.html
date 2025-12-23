@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What Would a Black Belt Do? • The Mat Logic</title>
+  <meta name="description" content="A calm decision mirror for BJJ athletes. Choose your moment. Get a grounded perspective." />
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --card:#10131a;
+      --card2:#0e1117;
+      --text:#e8edf2;
+      --muted:#aab4bf;
+      --line:#222836;
+      --accent:#8ee6c1;
+      --warn:#ffd58a;
+      --bad:#ff8aa3;
+      --good:#9bd6ff;
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --r: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 20% 0%, rgba(142,230,193,.07), transparent 55%),
+                  radial-gradient(900px 700px at 90% 20%, rgba(155,214,255,.06), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      display:flex;
+      align-items:stretch;
+      justify-content:center;
+    }
+
+    .wrap{
+      width:min(980px, 100%);
+      padding: 18px 14px 28px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    header{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 10px 0; }
+    .brand{ display:flex; align-items:center; gap:10px; user-select:none; }
+
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(170,255,210,.35), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(255,255,255,.18), transparent 55%),
+        linear-gradient(145deg, #141418, #0e0e11);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 14px 30px rgba(0,0,0,.55);
+      position:relative; overflow:hidden;
+      flex: 0 0 auto;
+    }
+
+    .logo:before{
+      content:"";
+      position:absolute; inset:-40%;
+      background: conic-gradient(from 180deg,
+        rgba(170,255,210,0),
+        rgba(170,255,210,.22),
+        rgba(255,255,255,.10),
+        rgba(170,255,210,0)
+      );
+      filter: blur(1px);
+      animation: spin 9s linear infinite;
+      opacity:.8;
+      pointer-events:none;
+    }
+
+    .logo:after{
+      content:"";
+      position:absolute;
+      inset:8px;
+      border-radius:8px;
+      background:
+        linear-gradient(90deg, transparent 48%, rgba(236,236,242,.55) 49%, rgba(236,236,242,.55) 51%, transparent 52%),
+        linear-gradient(0deg,  transparent 48%, rgba(236,236,242,.55) 49%, rgba(236,236,242,.55) 51%, transparent 52%);
+      opacity:.75;
+      pointer-events:none;
+    }
+
+    @keyframes spin{ to{ transform: rotate(360deg); } }
+
+    .brand h1{ margin:0; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color: rgba(236,236,242,.92); }
+
+    .pillbar{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+    .chip{
+      font-size:12px;
+      color: rgba(236,236,242,.86);
+      border:1px solid rgba(255,255,255,.09);
+      background: rgba(22,22,29,.62);
+      backdrop-filter: blur(10px);
+      padding:8px 10px;
+      border-radius:999px;
+      cursor:pointer;
+      transition: transform .12s ease, border-color .12s ease, filter .12s ease;
+      min-height: 40px;
+      white-space:nowrap;
+      user-select:none;
+    }
+    .chip:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,.16); filter: brightness(1.08); }
+    .chip:active{ transform: translateY(0px); }
+
+    main{ display:flex; flex-direction:column; gap:14px; }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border:1px solid var(--line);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .screen{ display:none; }
+    .screen.active{ display:block; }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      width: fit-content;
+      background: rgba(0,0,0,.20);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .hero{ display:flex; flex-direction:column; gap:6px; }
+    .hero h1{ margin:0; letter-spacing:.2px; font-size: 42px; line-height:1.05; font-weight:700; }
+    .hero p{ margin:0; color:var(--muted); font-size: 14px; line-height:1.5; max-width: 70ch; }
+
+    .sep{ height:1px; background: var(--line); margin: 12px 0; }
+
+    .title{ margin:0 0 8px; font-size: 18px; }
+    .sub{ margin:0 0 14px; color:var(--muted); font-size: 14px; line-height:1.5; }
+
+    .grid{ display:grid; gap:12px; }
+    .row2{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    @media (max-width: 560px){ .row2{ grid-template-columns: 1fr; } }
+
+    label{ display:block; font-size: 12px; color: var(--muted); margin-bottom:6px; letter-spacing:.3px; }
+
+    select{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.25);
+      color: var(--text);
+      outline:none;
+      font-size: 14px;
+    }
+    select:focus{ border-color: rgba(142,230,193,.55); }
+
+    .btns{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 6px; }
+    button{
+      cursor:pointer;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      min-height: 46px;
+    }
+    button.primary{ border-color: rgba(142,230,193,.45); background: rgba(142,230,193,.10); }
+    button:hover{ filter: brightness(1.08); }
+    button:active{ transform: translateY(1px); }
+
+    .note{
+      padding: 12px;
+      border-radius: 12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .note strong{ color: var(--text); }
+
+    .tag{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:12px;
+      color: rgba(232,237,242,.78);
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(13,13,16,.6);
+      width: fit-content;
+    }
+
+    .quote{
+      border-left: 3px solid rgba(142,230,193,.55);
+      background: rgba(142,230,193,.06);
+      border-radius: 12px;
+      padding: 14px 14px;
+      color: rgba(232,237,242,.92);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .tiny{ font-size: 12px; color: var(--muted); margin: 0; }
+
+    /* How modal */
+    .modalOverlay{ position:fixed; inset:0; background:rgba(0,0,0,.62); display:none; align-items:center; justify-content:center; z-index:9999; padding: 18px 14px; }
+    .modalOverlay.open{ display:flex; }
+    .modalCard{ width:min(560px, 100%); }
+    .modalTop{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+    .iconBtn{ border:1px solid var(--line); background: rgba(255,255,255,.03); color: var(--muted); padding:10px 12px; border-radius: 12px; min-height: 40px; cursor:pointer; }
+    .iconBtn:hover{ filter: brightness(1.08); }
+    .kicker{ font-size:12px; color: var(--muted); margin: 0 0 6px; letter-spacing:.14em; text-transform:uppercase; }
+    .modalList{ margin:10px 0 0 18px; padding:0; color: rgba(232,237,242,.92); }
+    .modalList li{ margin: 8px 0; line-height:1.5; }
+    .modalFooter{ display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+
+    /* Optional print: hides chrome, prints only result */
+    @media print{
+      body{ background:#fff !important; color:#000 !important; display:block; }
+      header, .pillbar, .btns, .chip, .noPrint, #screenPick{ display:none !important; }
+      .wrap{ width:100%; padding:0; }
+      .card{ box-shadow:none !important; border:1px solid #cfcfcf !important; background:#fff !important; }
+      h1,h2{ color:#000 !important; }
+      .sub,.tiny,.note{ color:#222 !important; }
+      .quote{ background:#fff !important; border-left:3px solid #333 !important; color:#000 !important; }
+      .tag{ border:1px solid #999 !important; background:#fff !important; color:#000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- HOW MODAL -->
+    <div id="howModal" class="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="howTitle" aria-hidden="true">
+      <div class="card modalCard">
+        <div class="modalTop">
+          <div>
+            <p class="kicker">THE MAT LOGIC</p>
+            <h2 class="title" id="howTitle" style="margin:0 0 6px;">How this works</h2>
+            <p class="sub" style="margin:0;">This is not coaching. It’s a calm mirror. Use it to de-escalate the moment.</p>
+          </div>
+          <button class="iconBtn" id="closeHowX" type="button" aria-label="Close">✕</button>
+        </div>
+
+        <div class="sep"></div>
+
+        <div class="note">
+          <ol class="modalList">
+            <li><strong>Pick your moment</strong> (what’s happening right now).</li>
+            <li><strong>Get perspective</strong> (what a black belt would prioritise).</li>
+            <li><strong>Do the next small thing</strong> and move on.</li>
+          </ol>
+        </div>
+
+        <div class="note" style="margin-top:12px;">
+          You’re not trying to win the room. You’re trying to build a game you can still use later.
+        </div>
+
+        <div class="modalFooter">
+          <button class="primary" id="closeHow" type="button">Got it</button>
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <div class="brand" aria-label="The Mat Logic">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>The Mat Logic</h1>
+      </div>
+      <div class="pillbar">
+        <button class="chip" id="btnHow" type="button">How</button>
+        <button class="chip" id="btnReset" type="button">Reset</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- SCREEN: PICK -->
+      <section class="card screen active" id="screenPick" aria-labelledby="pickTitle">
+        <div class="badge"><span style="opacity:.9;">🥋</span><span>DECISION MIRROR</span></div>
+        <div class="hero" style="margin-top:10px;">
+          <h1 id="pickTitle">What Would a Black Belt Do?</h1>
+          <p>Choose your moment. Get calm perspective. Make one clean next move.</p>
+        </div>
+
+        <div class="sep"></div>
+
+        <div class="grid">
+          <div class="row2">
+            <div>
+              <label for="belt">Your belt</label>
+              <select id="belt">
+                <option value="white" selected>White</option>
+                <option value="blue">Blue</option>
+                <option value="purple">Purple</option>
+                <option value="brown">Brown</option>
+                <option value="black">Black</option>
+              </select>
+            </div>
+            <div>
+              <label for="format">Gi / No-Gi</label>
+              <select id="format">
+                <option value="Gi" selected>Gi</option>
+                <option value="No-Gi">No-Gi</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="moment">What’s happening right now?</label>
+            <select id="moment">
+              <option value="getting_smashed" selected>I’m getting smashed</option>
+              <option value="stuck">I’m stuck in a position</option>
+              <option value="almost_passed">My guard is about to get passed</option>
+              <option value="losing_grips">I’m losing grips / connection</option>
+              <option value="gassed">I’m gassed and panicking</option>
+              <option value="frustrated">I’m frustrated / angry</option>
+              <option value="ahead">I’m ahead and want to finish fast</option>
+              <option value="comp_round">It feels like a comp round</option>
+              <option value="coach_watching">Coach is watching</option>
+              <option value="bigger_stronger">They’re bigger / stronger</option>
+            </select>
+          </div>
+
+          <div class="row2">
+            <div>
+              <label for="goal">Your goal in this moment</label>
+              <select id="goal">
+                <option value="survive" selected>Survive cleanly</option>
+                <option value="escape">Escape</option>
+                <option value="recover">Recover guard / base</option>
+                <option value="stabilise">Stabilise and slow it down</option>
+                <option value="attack">Attack</option>
+              </select>
+            </div>
+            <div>
+              <label for="tone">Tone</label>
+              <select id="tone">
+                <option value="calm" selected>Calm</option>
+                <option value="direct">Direct</option>
+                <option value="blunt">Blunt</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btns">
+            <button class="primary" id="getLine" type="button">Give me perspective</button>
+          </div>
+
+          <div class="note">
+            <strong>Note</strong><br/>
+            This isn’t technical coaching. It’s a reset button for your decision-making under pressure.
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN: RESULT -->
+      <section class="card screen" id="screenResult" aria-labelledby="resultTitle">
+        <div class="badge" id="contextLine"><span style="opacity:.9;">🧠</span><span id="contextText">Reading your moment…</span></div>
+        <div class="tag" id="matTag">THE MAT LOGIC</div>
+
+        <h2 class="title" style="margin-top:12px;" id="resultTitle">Perspective</h2>
+        <div class="quote" id="quote"></div>
+
+        <div class="sep"></div>
+
+        <div class="row2">
+          <div class="note" id="priority"></div>
+          <div class="note" id="nextMove"></div>
+        </div>
+
+        <div class="note" id="dont"></div>
+
+        <div class="btns">
+          <button class="primary" id="again" type="button">New moment</button>
+          <button id="same" type="button" title="Same inputs, different phrasing">Same inputs, new line</button>
+          <button id="print" type="button">Print</button>
+        </div>
+
+        <p class="tiny" style="margin-top:10px;">The Mat Logic • What Would a Black Belt Do?</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ------------------------------------------------------------
+    // The Mat Logic • What Would a Black Belt Do?
+    // Single file. No dependencies. Optional localStorage for last inputs.
+    // ------------------------------------------------------------
+
+    const $ = (id) => document.getElementById(id);
+
+    const screens = {
+      pick: $("screenPick"),
+      result: $("screenResult"),
+    };
+
+    const els = {
+      belt: $("belt"),
+      format: $("format"),
+      moment: $("moment"),
+      goal: $("goal"),
+      tone: $("tone"),
+
+      contextText: $("contextText"),
+      matTag: $("matTag"),
+      quote: $("quote"),
+      priority: $("priority"),
+      nextMove: $("nextMove"),
+      dont: $("dont"),
+
+      btnHow: $("btnHow"),
+      btnReset: $("btnReset"),
+      howModal: $("howModal"),
+      closeHow: $("closeHow"),
+      closeHowX: $("closeHowX"),
+    };
+
+    const STORAGE_KEY = "ml_wwbbd_v1";
+
+    function show(name){
+      Object.values(screens).forEach(s => s.classList.remove("active"));
+      screens[name].classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // How modal
+    function openHow(){
+      if(!els.howModal) return;
+      els.howModal.classList.add("open");
+      els.howModal.setAttribute("aria-hidden","false");
+      document.body.style.overflow = "hidden";
+    }
+    function closeHow(){
+      if(!els.howModal) return;
+      els.howModal.classList.remove("open");
+      els.howModal.setAttribute("aria-hidden","true");
+      document.body.style.overflow = "";
+    }
+    if(els.btnHow) els.btnHow.addEventListener("click", openHow);
+    if(els.closeHow) els.closeHow.addEventListener("click", closeHow);
+    if(els.closeHowX) els.closeHowX.addEventListener("click", closeHow);
+    if(els.howModal){
+      els.howModal.addEventListener("click", (e) => { if(e.target === els.howModal) closeHow(); });
+    }
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape" && els.howModal && els.howModal.classList.contains("open")) closeHow();
+    });
+
+    function readInputs(){
+      return {
+        belt: els.belt.value,
+        format: els.format.value,
+        moment: els.moment.value,
+        goal: els.goal.value,
+        tone: els.tone.value,
+      };
+    }
+
+    function applyInputs(d){
+      if(!d) return;
+      if(d.belt) els.belt.value = d.belt;
+      if(d.format) els.format.value = d.format;
+      if(d.moment) els.moment.value = d.moment;
+      if(d.goal) els.goal.value = d.goal;
+      if(d.tone) els.tone.value = d.tone;
+    }
+
+    function saveInputs(d){
+      try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); } catch(e) {}
+    }
+
+    function loadInputs(){
+      try{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch(e){ return null; }
+    }
+
+    function resetInputs(){
+      try{ localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+      els.belt.value = "white";
+      els.format.value = "Gi";
+      els.moment.value = "getting_smashed";
+      els.goal.value = "survive";
+      els.tone.value = "calm";
+    }
+
+    function pick(arr){
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function beltLabel(b){
+      return ({white:"White", blue:"Blue", purple:"Purple", brown:"Brown", black:"Black"}[b] || "Belt");
+    }
+
+    function momentLabel(m){
+      const map = {
+        getting_smashed: "Getting smashed",
+        stuck: "Stuck",
+        almost_passed: "Guard nearly passed",
+        losing_grips: "Losing grips",
+        gassed: "Gassed / panicking",
+        frustrated: "Frustrated",
+        ahead: "Ahead and rushing",
+        comp_round: "Feels like comp",
+        coach_watching: "Coach watching",
+        bigger_stronger: "Bigger/stronger partner",
+      };
+      return map[m] || "Moment";
+    }
+
+    function tonePack(t){
+      const packs = {
+        calm: {
+          lead: [
+            "A black belt would slow the moment down and make it smaller.",
+            "A black belt would protect structure first, then progress.",
+            "A black belt would stop reacting and start choosing.",
+          ],
+          donot: [
+            "Don’t trade posture for speed.",
+            "Don’t chase a finish from a messy base.",
+            "Don’t try to win this second. Win the next position.",
+          ],
+          next: [
+            "Breathe. Build frames. Reconnect.",
+            "Make contact. Create an angle. Then move.",
+            "Get your elbows back. Get your hips under you.",
+          ],
+          priority: [
+            "Priority: structure → frames → angle.",
+            "Priority: base → connection → timing.",
+            "Priority: survive cleanly, then improve the position.",
+          ]
+        },
+        direct: {
+          lead: [
+            "Slow it down. Fix structure.",
+            "Frames first. Then move.",
+            "Choose a position, not a feeling.",
+          ],
+          donot: [
+            "Don’t rush.",
+            "Don’t force it.",
+            "Don’t trade safety for points.",
+          ],
+          next: [
+            "Breathe. Frame. Hip escape.",
+            "Rebuild guard. Then attack.",
+            "Win inside position. Then progress.",
+          ],
+          priority: [
+            "Priority: posture and base.",
+            "Priority: stop the damage.",
+            "Priority: reset the position.",
+          ]
+        },
+        blunt: {
+          lead: [
+            "Stop reacting. Start choosing.",
+            "Get stable. Then get fancy.",
+            "Calm down. You’re not dying.",
+          ],
+          donot: [
+            "Don’t panic-burn your gas.",
+            "Don’t do dumb strength.",
+            "Don’t chase the tap from garbage.",
+          ],
+          next: [
+            "Frames. Hips. Space.",
+            "Get your elbows back.",
+            "Fix base. Now.",
+          ],
+          priority: [
+            "Priority: stop the slide.",
+            "Priority: keep your neck safe.",
+            "Priority: survive with dignity.",
+          ]
+        }
+      };
+      return packs[t] || packs.calm;
+    }
+
+    function specialised(moment, goal, tone){
+      // Returns { priority, nextMove, dont, quote } all short and non-technical.
+      const pack = tonePack(tone);
+
+      const base = {
+        quote: pick(pack.lead),
+        priority: pick(pack.priority),
+        nextMove: pick(pack.next),
+        dont: pick(pack.donot),
+      };
+
+      // Moment nudges (still non-technical)
+      if(moment === "gassed"){
+        base.quote = (tone === "blunt") ? "A black belt would stop sprinting in a marathon." : "A black belt would lower intensity and extend breathing.";
+        base.priority = "Priority: breathe, find structure, reduce pace.";
+        base.nextMove = "Next: pick one safe task. Complete it. Then reassess.";
+        base.dont = "Don’t try to explode your way out. Buy time first.";
+      }
+
+      if(moment === "frustrated"){
+        base.quote = "A black belt would get curious, not angry.";
+        base.priority = "Priority: choose one problem, solve only that.";
+        base.nextMove = "Next: slow down and rebuild a simple position.";
+        base.dont = "Don’t punish the round. Learn from it.";
+      }
+
+      if(moment === "coach_watching"){
+        base.quote = "A black belt would train for skill, not approval.";
+        base.priority = "Priority: clean choices, not big moments.";
+        base.nextMove = "Next: do the boring correct thing.";
+        base.dont = "Don’t perform. Execute.";
+      }
+
+      if(moment === "ahead"){
+        base.quote = "A black belt would keep the position and let the finish arrive.";
+        base.priority = "Priority: control before submission.";
+        base.nextMove = "Next: make it smaller. Remove their options.";
+        base.dont = "Don’t rush the finish and give away the position.";
+      }
+
+      if(moment === "almost_passed"){
+        base.quote = "A black belt would protect inside space before they lose it.";
+        base.priority = "Priority: deny the pass, then rebuild.";
+        base.nextMove = "Next: frame, angle, recover connection.";
+        base.dont = "Don’t reach and get flattened.";
+      }
+
+      if(moment === "bigger_stronger"){
+        base.quote = "A black belt would make it a timing problem, not a strength contest.";
+        base.priority = "Priority: structure and angles.";
+        base.nextMove = "Next: conserve energy. Move only when it matters.";
+        base.dont = "Don’t wrestle their whole body. Isolate a piece.";
+      }
+
+      if(moment === "comp_round"){
+        base.quote = "A black belt would stay calm and do percentage choices.";
+        base.priority = "Priority: position, points, patience.";
+        base.nextMove = "Next: protect your base and score deliberately.";
+        base.dont = "Don’t trade position for a scramble you can’t control.";
+      }
+
+      if(moment === "losing_grips"){
+        base.quote = "A black belt would rebuild connection before trying to win.";
+        base.priority = "Priority: connection and inside position.";
+        base.nextMove = "Next: reattach with purpose, then progress.";
+        base.dont = "Don’t reach from far away.";
+      }
+
+      if(moment === "stuck"){
+        base.quote = "A black belt would stop forcing and start changing the problem.";
+        base.priority = "Priority: create a new angle.";
+        base.nextMove = "Next: make one small adjustment, then retry.";
+        base.dont = "Don’t repeat the same attempt harder.";
+      }
+
+      // Goal nudges
+      if(goal === "survive"){
+        base.priority = base.priority.replace("Priority:", "Priority (survive):");
+        base.nextMove = base.nextMove.replace("Next:", "Next (survive):");
+      }
+      if(goal === "escape"){
+        base.priority = "Priority (escape): make space first, then move.";
+      }
+      if(goal === "recover"){
+        base.priority = "Priority (recover): rebuild base and connection.";
+      }
+      if(goal === "stabilise"){
+        base.priority = "Priority (stabilise): slow everything down.";
+      }
+      if(goal === "attack"){
+        base.priority = "Priority (attack): control first, then commit.";
+      }
+
+      return base;
+    }
+
+    function render(out, inputs){
+      els.contextText.textContent = `${beltLabel(inputs.belt)} belt • ${inputs.format} • ${momentLabel(inputs.moment)} • Goal: ${inputs.goal}`;
+      els.matTag.textContent = `THE MAT LOGIC · WWBBD`;
+
+      els.quote.textContent = out.quote;
+      els.priority.innerHTML = `<strong>Priority</strong><br/>${out.priority}`;
+      els.nextMove.innerHTML = `<strong>Next small move</strong><br/>${out.nextMove}`;
+      els.dont.innerHTML = `<strong>Don’t do this</strong><br/>${out.dont}`;
+    }
+
+    function run(){
+      const inputs = readInputs();
+      saveInputs(inputs);
+      const out = specialised(inputs.moment, inputs.goal, inputs.tone);
+      render(out, inputs);
+      show("result");
+    }
+
+    // Events
+    $("getLine").addEventListener("click", run);
+    $("again").addEventListener("click", () => show("pick"));
+    $("same").addEventListener("click", run);
+    $("print").addEventListener("click", () => window.print());
+
+    if(els.btnReset){
+      els.btnReset.addEventListener("click", () => {
+        resetInputs();
+        show("pick");
+      });
+    }
+
+    // Tests
+    function runTests(){
+      const must = [
+        "screenPick","screenResult",
+        "belt","format","moment","goal","tone",
+        "getLine","again","same","print",
+        "contextText","matTag","quote","priority","nextMove","dont",
+        "btnHow","btnReset","howModal","closeHow","closeHowX"
+      ];
+      const missing = must.filter(id => !document.getElementById(id));
+      console.assert(missing.length === 0, "Missing required elements:", missing);
+      console.assert(typeof specialised === "function", "specialised() missing");
+    }
+
+    // Init
+    (function init(){
+      const saved = loadInputs();
+      applyInputs(saved);
+      runTests();
+    })();
+  </script>
+</body>
+</html>
